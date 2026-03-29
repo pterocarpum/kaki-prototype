@@ -1,0 +1,437 @@
+<!-- Swipe to select favourite restaurants  -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Discovery</title>
+<style>
+    :root {
+        --bg-color: #fcfaf7;
+        --card-bg: #ffffff;
+        --accent-red: #e76f51;
+        --accent-green: #2a9d8f;
+        --text-main: #2b2b2b;
+        --text-sub: #828282;
+        --shadow: 0 16px 40px rgba(0,0,0,0.08);
+        --transition-speed: 0.8s; 
+        
+        /* Aura Colors */
+        --aura-red: rgba(231, 111, 81, 0.4);
+        --aura-green: rgba(42, 157, 143, 0.4);
+    }
+
+    body {
+        font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+        background-color: var(--bg-color);
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    /* --- NEW NAVBAR --- */
+    .navbar {
+        width: 100%;
+        padding: 16px 24px;
+        box-sizing: border-box;
+        background: #ffffff;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+        flex-shrink: 0;
+    }
+
+    .nav-title {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--accent-red);
+        letter-spacing: -0.5px;
+    }
+
+    .home-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #2b2b2b;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+    }
+
+    .home-btn:hover {
+        opacity: 0.6;
+    }
+
+    .home-btn svg {
+        width: 26px;
+        height: 26px;
+    }
+
+    /* --- LAYOUT WRAPPER --- */
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-grow: 1;
+        width: 100%;
+        padding: 20px 0 40px 0;
+    }
+
+    /* --- UPDATED LOCATION HEADER --- */
+    .location-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #ffffff;
+        padding: 10px 20px;
+        border-radius: 30px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+        font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+        border: 1px solid rgba(0,0,0,0.03);
+        margin-bottom: 24px;
+    }
+    
+    .location-header svg {
+        width: 18px;
+        height: 18px;
+        color: var(--accent-red);
+    }
+    
+    .location-text {
+        font-size: 14px;
+        color: var(--text-sub);
+        font-weight: 500;
+        letter-spacing: 0.2px;
+        margin: 0;
+    }
+    
+    .location-text strong {
+        color: var(--text-main);
+        font-weight: 700;
+    }
+
+    /* Container for the stack */
+    .card-container {
+        position: relative;
+        width: 340px;
+        height: 520px;
+        perspective: 1000px;
+    }
+
+    /* --- CARD DESIGN (UNTOUCHED) --- */
+    .restaurant-card {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: var(--card-bg);
+        border-radius: 28px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        transition: transform var(--transition-speed) cubic-bezier(0.23, 1, 0.32, 1), 
+                    opacity var(--transition-speed),
+                    filter 0.5s ease;
+        display: flex;
+        flex-direction: column;
+        transform-origin: bottom center;
+    }
+
+    .restaurant-card:nth-child(1) { z-index: 5; }
+    .restaurant-card:nth-child(2) {
+        transform: scale(0.93) translateY(20px);
+        z-index: 1;
+        filter: brightness(0.95);
+    }
+
+    .card-image {
+        width: 100%;
+        height: 65%; 
+        background-size: cover;
+        background-position: center;
+        position: relative;
+        border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .card-content {
+        padding: 16px 20px; 
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .header-group {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+    
+    .title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .res-name { 
+        font-size: 18px; 
+        margin: 0; 
+        font-weight: 700; 
+        color: var(--text-main); 
+        letter-spacing: -0.3px;
+    }
+    
+    .res-address-link {
+        text-decoration: none;
+        display: inline-block;
+    }
+    
+    .res-address { 
+        font-size: 14px; 
+        color: var(--text-sub); 
+        margin: 0; 
+        font-weight: 400; 
+        transition: color 0.2s ease;
+    }
+    
+    .res-address-link:hover .res-address {
+        color: var(--accent-red);
+        text-decoration: underline;
+    }
+    
+    .stars { 
+        display: flex; 
+        align-items: center; 
+        gap: 4px; 
+        color: var(--text-main); 
+        font-weight: 700; 
+        font-size: 14px; 
+    }
+    
+    .stars svg { width: 15px; height: 15px; }
+    .reviews-count { color: var(--text-sub); font-weight: 400; }
+
+    .walk-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #f8f9fa;
+        padding: 10px 14px;
+        border-radius: 12px;
+        margin: 4px 0;
+    }
+    
+    .walk-text { 
+        font-size: 14px; 
+        font-weight: 600; 
+        color: #4a4a4a; 
+    }
+    
+    .walk-icon { display: flex; align-items: center; }
+    .walk-icon svg { width: 18px; height: 18px; color: #6c757d; }
+
+    .footer-row { 
+        display: flex; 
+        justify-content: space-between; 
+        align-items: center; 
+    }
+    
+    .price-range { 
+        font-size: 15px; 
+        font-weight: 700; 
+        color: var(--accent-red); 
+    }
+    
+    .verified-badge { 
+        font-size: 11px; 
+        font-weight: 700; 
+        color: var(--accent-green); 
+        background: rgba(42, 157, 143, 0.1); 
+        padding: 6px 12px; 
+        border-radius: 8px; 
+        letter-spacing: 0.5px;
+    }
+
+    /* FLASH ANIMATIONS */
+    @keyframes flash-green {
+        0% { box-shadow: var(--shadow), 0 0 0px 0px var(--aura-green); }
+        40% { box-shadow: var(--shadow), 0 0 80px 40px var(--aura-green); }
+        100% { box-shadow: var(--shadow), 0 0 0px 0px rgba(42, 157, 143, 0); }
+    }
+
+    @keyframes flash-red {
+        0% { box-shadow: var(--shadow), 0 0 0px 0px var(--aura-red); }
+        40% { box-shadow: var(--shadow), 0 0 80px 40px var(--aura-red); }
+        100% { box-shadow: var(--shadow), 0 0 0px 0px rgba(231, 111, 81, 0); }
+    }
+
+    .do-flash-green { animation: flash-green 0.4s ease-out forwards; }
+    .do-flash-red { animation: flash-red 0.4s ease-out forwards; }
+
+    .swipe-left { transform: translate(-200%, 15%) rotate(-35deg) !important; opacity: 0; }
+    .swipe-right { transform: translate(200%, 15%) rotate(35deg) !important; opacity: 0; }
+
+    /* Interaction Buttons */
+    .controls { 
+        display: flex; 
+        gap: 30px; 
+        margin-top: 25px; 
+    }
+    
+    .btn {
+        width: 64px; height: 64px; border-radius: 50%; border: none;
+        cursor: pointer; display: flex; align-items: center; justify-content: center;
+        background: white; box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+        transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .btn:active { transform: scale(0.85); }
+    .btn-cross { color: #888; font-size: 28px; }
+    .btn-heart { background: var(--accent-red); color: white; font-size: 24px;}
+
+</style>
+</head>
+<body>
+
+    <!-- NAV HEADER -->
+    <nav class="navbar">
+        <span class="nav-title">Kaki!</span>
+        <a href="index.html" class="home-btn" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </a>
+    </nav>
+
+    <!-- WRAPPER FOR RESPONSIVE FLOW -->
+    <main class="main-content">
+        <!-- LOCATION (Separated & Positioned Above Cards) -->
+        <div class="location-header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <p class="location-text">Near <strong>Jalan Bukit Merah, Singapore</strong></p>
+        </div>
+
+        <!-- CARDS -->
+        <div class="card-container" id="cardStack"></div>
+
+        <!-- BUTTONS -->
+        <div class="controls">
+            <button class="btn btn-cross" onclick="swipe('left')">✕</button>
+            <button class="btn btn-heart" onclick="swipe('right')">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.51c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <script src="data.js"></script>
+    <script src="store.js"></script> <!-- ADDED STORE JS -->
+    <script>
+        let currentIndex = 0;
+        const stack = document.getElementById('cardStack');
+
+        function createCard(data) {
+            // Fallback image logic if data.img is missing
+            const imageName = data.name.toLowerCase().replace(/\s+/g, '_');
+            const imagePath = data.img || `./thumbnails/${imageName}.jpg`;
+
+            const card = document.createElement('div');
+            card.className = 'restaurant-card';
+            card.innerHTML = `
+                <div class="card-image" style="background-image: url('${imagePath}')"></div>
+                <div class="card-content">
+                    <div class="header-group">
+                        <div class="title-row">
+                            <h2 class="res-name">${data.name}</h2>
+                            <div class="stars">
+                                <svg viewBox="0 0 24 24" fill="#f4a261" stroke="#f4a261" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                <span>${data.ratings}</span>
+                                <span class="reviews-count">(${data.reviews})</span>
+                            </div>
+                        </div>
+                        <!-- Clickable Google Maps Redirect -->
+                        <a href="${data.gmapsurl}" target="_blank" rel="noopener noreferrer" class="res-address-link">
+                            <p class="res-address">${data.location}</p>
+                        </a>
+                    </div>
+                    
+                    <div class="walk-info">
+                        <div class="walk-icon">
+                            <!-- Modern, sleek walking figure -->
+                            <svg viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <circle cx="13" cy="4" r="2" />
+                                <line x1="7" y1="21" x2="10" y2="17" />
+                                <path d="M16 21l-2 -4l-3 -3l1 -6" />
+                                <path d="M6 12l2 -3l4 -1l3 3l3 1" />
+                            </svg>
+                        </div>
+                        <span class="walk-text">${data.estimatedDistance} • ${data.estimatedDuration} walk</span>
+                    </div>
+                    
+                    <div class="footer-row">
+                        <div class="verified-badge">LOCAL BRAND</div>
+                        <div class="price-range">${data.price}</div>
+                    </div>
+                </div>
+            `;
+            return card;
+        }
+
+        function init() {
+            stack.appendChild(createCard(restaurants[0]));
+            stack.appendChild(createCard(restaurants[1]));
+        }
+
+        function swipe(dir) {
+            const cards = stack.querySelectorAll('.restaurant-card');
+            if (cards.length === 0) return;
+
+            const topCard = cards[0];
+            const nextCard = cards[1];
+            
+            // --- NEW: Save to our shared Set ---
+            const currentData = restaurants[currentIndex];
+            if (dir === 'right') {
+                addLikedCard(currentData.name);
+            } else {
+                removeLikedCard(currentData.name); // Removes if it was previously liked
+            }
+            // -----------------------------------
+
+            topCard.classList.remove('do-flash-green', 'do-flash-red');
+            void topCard.offsetWidth; 
+
+            topCard.classList.add(dir === 'right' ? 'do-flash-green' : 'do-flash-red');
+
+            setTimeout(() => {
+                topCard.classList.add(dir === 'right' ? 'swipe-right' : 'swipe-left');
+                
+                if (nextCard) {
+                    nextCard.style.transform = 'scale(1) translateY(0)';
+                    nextCard.style.filter = 'brightness(1)';
+                }
+            }, 100); 
+
+            currentIndex = (currentIndex + 1) % restaurants.length;
+            const futureIndex = (currentIndex + 1) % restaurants.length;
+            const newCard = createCard(restaurants[futureIndex]);
+            stack.appendChild(newCard);
+
+            setTimeout(() => { 
+                topCard.remove(); 
+            }, 300);
+        }
+
+        init();
+    </script>
+</body>
+</html>

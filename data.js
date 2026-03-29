@@ -1,0 +1,80 @@
+const restaurants =[
+  {
+    name: "Whatcha",
+    openingHours: "Sat-Sun 11am-3pm",
+    description: "Cafe-style concept featuring matcha and hojicha latte series alongside signature banana puddings.",
+    ratings: 4.6,
+    reviews: 121,
+    location: "150104, Singapore (Tiong Bahru Road)",
+    estimatedDistance: "0.7 km",
+    estimatedDuration: "9 mins",
+    price: "$10 - $20",
+    img: "./thumbnails/whatcha.jpg",
+    gmapsurl: "https://maps.google.com/?q=150104,+Singapore"
+  },
+  {
+    name: "Harina Bakery",
+    openingHours: "Pre-order for collection (Check IG)",
+    description: "Small-batch home bakery specializing in sourdough, brioche, and premium chocolate chip cookies.",
+    ratings: 4.8,
+    reviews: 85,
+    location: "Bukit Purmei, Singapore",
+    estimatedDistance: "1.4 km",
+    estimatedDuration: "18 mins",
+    price: "$10 - $20",
+    img: "./thumbnails/harina_bakery.jpg",
+    gmapsurl: "https://maps.google.com/?q=Bukit+Purmei,+Singapore"
+  },
+  {
+    name: "Pebbles Coffee",
+    openingHours: "DM to find out (Flexible)",
+    description: "Intimate home cafe experience offering barista-quality coffee and specialty tea.",
+    ratings: 4.7,
+    reviews: 55,
+    location: "8 Minbu Road, Singapore 308162",
+    estimatedDistance: "5.1 km",
+    estimatedDuration: "1 hour 5 mins",
+    price: "< $10",
+    img: "./thumbnails/pebbles_coffee.jpg",
+    gmapsurl: "https://maps.google.com/?q=8+Minbu+Road,+Singapore+308162"
+  },
+  {
+    name: "Fuku",
+    openingHours: "Wed-Fri 8am-8pm, Sat-Sun 10am-6pm",
+    description: "Home-based matcha cafe focusing on handcrafted drinks and Japanese-inspired desserts.",
+    ratings: 4.5,
+    reviews: 173,
+    location: "357 Clementi Ave 2, Singapore 120357",
+    estimatedDistance: "7.2 km",
+    estimatedDuration: "1 hour 35 mins",
+    price: "$5 - $20",
+    img: "./thumbnails/fuku.jpg",
+    gmapsurl: "https://maps.google.com/?q=357+Clementi+Ave+2,+Singapore+120357"
+  },
+  {
+    name: "Kopi Khoo",
+    openingHours: "Tuesday-Sunday 8am-4pm",
+    description: "Small home-based cafe business serving artisanal coffee in a heritage neighborhood.",
+    ratings: 4.9,
+    reviews: 203,
+    location: "112C Tembeling Rd, Singapore 423606",
+    estimatedDistance: "9.2 km",
+    estimatedDuration: "1 hour 55 mins",
+    price: "< $10",
+    img: "./thumbnails/kopi_khoo.jpg",
+    gmapsurl: "https://maps.google.com/?q=112C+Tembeling+Rd,+Singapore+423606"
+  },
+  {
+    name: "Coffeenearme",
+    openingHours: "Weekends & PH, 9:00AM - 3:30PM",
+    description: "Pet-friendly cafe specializing in specialty lattes, brownies, and a welcoming weekend vibe.",
+    ratings: 4.4,
+    reviews: 57,
+    location: "20 Casuarina Walk, Singapore",
+    estimatedDistance: "11.5 km",
+    estimatedDuration: "2 hours 20 mins",
+    price: "$10 - $20",
+    img: "./thumbnails/coffeenearme.jpg",
+    gmapsurl: "https://maps.google.com/?q=20+Casuarina+Walk,+Singapore"
+  }
+];
