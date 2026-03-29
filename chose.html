@@ -30,6 +30,26 @@
         align-items: center;
         min-height: 100vh;
         overflow-x: hidden;
+        -webkit-user-select: none; /* Safari */
+        -ms-user-select: none;     /* IE 10+ and Edge */
+        user-select: none;         /* Standard syntax */
+    }
+
+    /* For most browsers and general focus */
+    button:focus {
+    outline: none;
+    box-shadow: none; /* For some frameworks like Bootstrap */
+    }
+
+    /* For modern browsers supporting :focus-visible (best for accessibility) */
+    button:focus-visible {
+    /* Define a custom, accessible focus style here instead of removing it entirely */
+    outline: 2px solid blue; 
+    }
+
+    /* For mobile devices to remove the default tap highlight color */
+    button {
+    -webkit-tap-highlight-color: transparent;
     }
 
     /* --- NEW NAVBAR --- */
